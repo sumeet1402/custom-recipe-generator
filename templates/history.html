@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe History | Recipe Studio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="collection-header">
+        <div>
+            <span class="eyebrow">YOUR PERSONAL COOKBOOK</span>
+            <h1>Recipe History</h1>
+            <p>All the delicious ideas you've created.</p>
+        </div>
+
+        <div class="collection-actions">
+            <a href="/">Back to Recipe Studio</a>
+            <button id="clear-history-btn" class="clear-history-btn">
+                Clear History
+            </button>
+        </div>
+    </header>
+
+    <main class="collection-main">
+
+        <div class="search-section">
+            <input
+                type="text"
+                id="recipe-search"
+                placeholder="Search your recipe history..."
+            >
+        </div>
+
+        <div class="favorites-container">
+
+            {% if recipes %}
+
+                {% for recipe in recipes %}
+
+                    <article
+                        class="recipe-card library-card"
+                        data-recipe-name="{{ recipe.name | lower }}"
+                    >
+
+                        {% if recipe.image_url %}
+                            <img
+                                src="{{ recipe.image_url }}"
+                                alt="{{ recipe.name }}"
+                            >
+                        {% else %}
+                            <div class="recipe-placeholder">
+                                ✦
+                            </div>
+                        {% endif %}
+
+                        <div class="library-card-content">
+
+                            <span class="eyebrow">FROM YOUR KITCHEN</span>
+
+                            <h2>{{ recipe.name }}</h2>
+
+                            <p class="library-description">
+                                {{ recipe.description }}
+                            </p>
+
+                            <div class="library-meta">
+
+                                <span>
+                                    ◷ {{ recipe.prep_time }}
+                                </span>
+
+                                <span>
+                                    ♨ {{ recipe.cook_time }}
+                                </span>
+
+                                <span>
+                                    ♧ {{ recipe.servings }} servings
+                                </span>
+
+                            </div>
+
+                            <div class="library-footer">
+
+                                <span class="difficulty-badge
+                                    {% if recipe.difficulty == 'Easy' %}
+                                        difficulty-easy
+                                    {% elif recipe.difficulty == 'Medium' %}
+                                        difficulty-medium
+                                    {% elif recipe.difficulty == 'Hard' %}
+                                        difficulty-hard
+                                    {% endif %}
+                                ">
+                                    {{ recipe.difficulty or "Not specified" }}
+                                </span>
+
+                                <a
+                                    href="/history/recipe/{{ recipe.id }}"
+                                    class="view-recipe-btn"
+                                >
+                                    View Recipe →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-library">
+                    <h2>Your recipe collection is waiting.</h2>
+                    <p>Generate your first recipe and it will appear here.</p>
+                    <a href="/">Create a Recipe</a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+<script>
+
+const searchInput = document.getElementById("recipe-search");
+const recipeCards = document.querySelectorAll(".recipe-card");
+const clearHistoryButton = document.getElementById("clear-history-btn");
+
+searchInput.addEventListener("input", function () {
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    recipeCards.forEach(card => {
+
+        const recipeName = card.dataset.recipeName;
+
+        card.style.display = recipeName.includes(searchValue)
+            ? "flex"
+            : "none";
+
+    });
+});
+
+clearHistoryButton.addEventListener("click", async function () {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete all recipe history?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/clear-history", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error);
+        }
+
+        alert(data.message);
+        window.location.reload();
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to clear recipe history.");
+    }
+});
+
+</script>
+
+</body>
+</html>

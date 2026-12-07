@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ recipe.name }} | Recipe Studio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="editorial-recipe-page">
+
+    <nav class="editorial-nav">
+        <a href="/" class="editorial-brand">recipe studio<span>.</span></a>
+
+        {% if source == "history" %}
+            <a href="/history" class="editorial-back">← Back to History</a>
+        {% else %}
+            <a href="/favorites" class="editorial-back">← Back to Saved Recipes</a>
+        {% endif %}
+    </nav>
+
+    <main class="editorial-recipe-card">
+
+        <!-- LEFT: Recipe information -->
+        <section class="editorial-recipe-info">
+
+            <div class="editorial-heading">
+                <p class="editorial-kicker">MADE WITH RECIPE STUDIO</p>
+
+                <h1>{{ recipe.name }}</h1>
+
+                <p class="editorial-description">
+                    {{ recipe.description }}
+                </p>
+            </div>
+
+            <!-- Recipe summary -->
+            <section class="editorial-summary">
+                <h2 class="editorial-label">SUMMARY</h2>
+
+                <div class="editorial-summary-items">
+                    <span>{{ recipe.servings }} Servings</span>
+                    <span>{{ recipe.prep_time }} Prep</span>
+                    <span>{{ recipe.cook_time }} Cook</span>
+                    <span>{{ recipe.difficulty or "Not specified" }}</span>
+                </div>
+            </section>
+
+            <!-- Ingredients -->
+            <section class="editorial-ingredients">
+                <div class="editorial-section-heading">
+                    <h2 class="editorial-label">INGREDIENTS</h2>
+                    <span>{{ recipe.ingredients | length }} ITEMS</span>
+                </div>
+
+                <ul class="editorial-ingredient-list">
+                    {% for ingredient in recipe.ingredients %}
+                        <li>
+                            <span>{{ ingredient }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <!-- Instructions -->
+            <section class="editorial-instructions">
+                <h2 class="editorial-label">HOW TO MAKE IT</h2>
+
+                <ol>
+                    {% for instruction in recipe.instructions %}
+                        <li>
+                            <span class="editorial-step-number">
+                                {{ "%02d" | format(loop.index) }}
+                            </span>
+                            <p>{{ instruction }}</p>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <!-- Food fact -->
+            {% if recipe.food_fact %}
+                <section class="editorial-fact">
+                    <h2 class="editorial-label">A LITTLE FOOD KNOWLEDGE</h2>
+                    <p>{{ recipe.food_fact }}</p>
+                </section>
+            {% endif %}
+
+            <div class="editorial-bottom-note">
+                <span>COOK WITH LOVE</span>
+                <span>MADE FOR YOUR TABLE</span>
+            </div>
+
+        </section>
+
+        <!-- RIGHT: Large food photograph -->
+        <aside class="editorial-recipe-image">
+
+            {% if recipe.image_url %}
+                <img
+                    src="{{ recipe.image_url }}"
+                    alt="{{ recipe.name }}"
+                >
+            {% else %}
+                <div class="editorial-image-placeholder">
+                    <span>Recipe Studio</span>
+                </div>
+            {% endif %}
+
+            <div class="editorial-image-caption">
+                RECIPE STUDIO
+            </div>
+
+        </aside>
+
+    </main>
+
+</body>
+</html>

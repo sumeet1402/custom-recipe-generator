@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe Studio | Custom Recipe Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            Recipe Studio
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="/favorites">♡ Saved Recipes</a>
+            <a href="/history">◷ Recipe History</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-layout">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-heading">
+                <span class="eyebrow">YOUR PERSONAL AI CHEF</span>
+                <h1>Let's cook something wonderful.</h1>
+                <p>Tell us what you have. We'll take care of the rest.</p>
+            </div>
+
+            <div class="input-section">
+
+                <label for="ingredients">
+                    Ingredients / Items
+                </label>
+
+                <textarea
+                    id="ingredients"
+                    placeholder="e.g. Paneer, tomatoes, onion, garlic..."
+                    rows="5"
+                ></textarea>
+
+                <div class="diet-section">
+
+                    <label for="diet">Dietary Preference</label>
+
+                    <select id="diet">
+                        <option value="any">Any diet</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="high-protein">High Protein</option>
+                        <option value="low-carb">Low Carb</option>
+                    </select>
+
+                </div>
+
+                <div class="servings-section">
+
+                    <label for="servings">Number of Servings</label>
+
+                    <select id="servings">
+                        <option value="1">1 Person</option>
+                        <option value="2" selected>2 People</option>
+                        <option value="4">4 People</option>
+                        <option value="6">6 People</option>
+                    </select>
+
+                </div>
+
+                <button id="generate-btn" class="generate-button">
+                    ✦ Generate My Recipe
+                </button>
+
+                <button
+                    id="another-recipe-btn"
+                    class="another-button"
+                    style="display: none;"
+                >
+                    Generate Another Recipe
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span>✦</span>
+                Made for curious food lovers.
+            </div>
+
+        </aside>
+
+        <!-- RIGHT RECIPE WORKSPACE -->
+
+        <section class="recipe-workspace">
+
+            <div class="workspace-header">
+
+                <div>
+                    <span class="eyebrow">YOUR CREATIVE KITCHEN</span>
+                    <h2>Recipe Workspace</h2>
+                </div>
+
+                <div class="workspace-actions">
+                    <button id="copy-btn" class="secondary-button">
+                        Copy Recipe
+                    </button>
+
+                    <button id="save-btn" class="save-button">
+                        ♡ Save Recipe
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="output-section">
+
+                <div id="recipe-output">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">✦</div>
+
+                        <h2>Your next favourite meal starts here.</h2>
+
+                        <p>
+                            Add your ingredients on the left and let your
+                            personal AI chef create something delicious.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
