@@ -1,5 +1,39 @@
 # Recipe Studio 🍳
 
+<div align="center">
+
+  <img src="assets/recipe-studio-banner.png" alt="Recipe Studio" width="100%">
+
+  <p><em>A little inspiration. A lot of flavour.</em></p>
+
+<div align="center">
+
+<p><sub>✳ FRESH IDEAS · GOOD FOOD ✳</sub></p>
+
+<h2>What's cooking today?</h2>
+
+<p><em>A little creativity, a handful of ingredients, and a recipe worth making.</em></p>
+
+<br/>
+
+<p align="center">
+  <a href="https://custom-recipe-generator-4q73.onrender.com/">
+    <strong>TRY THE LIVE APP</strong>
+  </a>
+</p>
+
+<br/><br/>
+
+<sub>AI-POWERED · PERSONALISED · DELICIOUS</sub>
+
+</div>
+
+  <br><br>
+
+  <sub>POWERED BY GOOGLE GEMINI · BUILT WITH FLASK</sub>
+
+</div>
+
 **Recipe Studio** is an AI-powered custom recipe generator that transforms everyday ingredients into personalized recipes.
 
 Built with Flask and Google's Gemini AI, the application generates recipes based on available ingredients, dietary preferences, and serving size. It also provides food images and lets users save their favorite recipes and revisit their generation history.
