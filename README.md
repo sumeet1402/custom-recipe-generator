@@ -130,3 +130,12 @@ UNSPLASH_ACCESS_KEY=your_unsplash_access_key
 - **Unsplash API:** Create an application and obtain your access key from [Unsplash Developers](https://unsplash.com/developers).
 
 **Important:** Never commit your `.env` file or expose your API keys publicly. The `.gitignore` file excludes it from Git.
+
+## 🔮 Future Improvements
+
+- User authentication and personalized profiles.
+- More advanced dietary and nutritional filters.
+- Recipe ratings and reviews.
+- Improved recipe recommendations.
+- Deployment to a cloud hosting platform.
+- Enhanced mobile responsiveness.
