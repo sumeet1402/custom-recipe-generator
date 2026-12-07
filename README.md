@@ -6,33 +6,17 @@
 
   <p><em>A little inspiration. A lot of flavour.</em></p>
 
-<div align="center">
+  <p><strong>An AI-powered recipe generator that transforms everyday ingredients into personalised recipes using Google Gemini.</strong></p>
 
-<p><sub>✳ FRESH IDEAS · GOOD FOOD ✳</sub></p>
+<a href="https://custom-recipe-generator-4q73.onrender.com/">
+  <img src="https://img.shields.io/badge/TRY_THE_LIVE_APP-2E7D32?style=for-the-badge&logoColor=white" alt="Try the Live Recipe Studio">
+</a>
 
-<h2>What's cooking today?</h2>
+<br>
 
-<p><em>A little creativity, a handful of ingredients, and a recipe worth making.</em></p>
+<p><em>Enter your ingredients, choose your preferences, and discover your next favourite recipe.</em></p>
 
-<br/>
-
-<p align="center">
-  <a href="https://custom-recipe-generator-4q73.onrender.com/">
-    <strong>TRY THE LIVE APP</strong>
-  </a>
-</p>
-
-<br/><br/>
-
-<sub>AI-POWERED · PERSONALISED · DELICIOUS</sub>
-
-</div>
-
-  <br><br>
-
-  <sub>POWERED BY GOOGLE GEMINI · BUILT WITH FLASK</sub>
-
-</div>
+<sub>POWERED BY GOOGLE GEMINI · BUILT WITH FLASK</sub>
 
 **Recipe Studio** is an AI-powered custom recipe generator that transforms everyday ingredients into personalized recipes.
 
