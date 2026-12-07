@@ -10,4 +10,4 @@ __pycache__/
 *.pyc
 
 # Database
-recipes.db
+recipes.db 
