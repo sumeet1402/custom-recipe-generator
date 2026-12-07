@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img src="assets/recipe-studio-banner.png" alt="Recipe Studio" width="100%">
+  <img src="assets/new_banner_2.png" alt="Recipe Studio" width="100%">
 
   <p><em>A little inspiration. A lot of flavour.</em></p>
 
